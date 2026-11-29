@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Datheon Full Stack Web Development Internship Submission Portal — Amr Hamdy Saad (Application ID: DT-2026-AG5DF). Live demos for Task 1, Task 2, and Task 4."
+  />
+  <title>Datheon Full Stack Web Development Internship | Amr Hamdy Saad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-hover: #172135;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --indigo: #6366f1;
+      --amber: #f59e0b;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 1.1rem 0;
+    }
+
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .id-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .header-links {
+      display: flex;
+      gap: 0.9rem;
+      font-size: 0.86rem;
+    }
+
+    .header-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .header-links a:hover {
+      color: var(--text);
+    }
+
+    main {
+      flex: 1;
+      padding: 3.5rem 0 4rem;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 3rem;
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 0.65rem;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 0.95rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .task-card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-hover);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.95rem;
+    }
+
+    .pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .pill-1 { background: rgba(16, 185, 129, 0.14); color: var(--emerald); }
+    .pill-2 { background: rgba(99, 102, 241, 0.16); color: #818cf8; }
+    .pill-4 { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+
+    .status {
+      font-size: 0.76rem;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .task-card h2 {
+      font-size: 1.28rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .task-card p {
+      color: var(--muted);
+      font-size: 0.91rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 0.22rem 0.58rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.78rem 1.2rem;
+      border-radius: 0.65rem;
+      background: var(--emerald);
+      color: #04130d;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: filter 0.2s ease;
+    }
+
+    .launch-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.6rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    @media (min-width: 860px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <span class="id-badge">Application ID: DT-2026-AG5DF · Batch 01</span>
+      <div class="header-links">
+        <a href="https://github.com/A34mr/Datheon_Full_Stack_Web_Development_Internship" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+        <a href="https://www.linkedin.com/in/amr-hamdy-1a387b254/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:amrhamdys54321@gmail.com">amrhamdys54321@gmail.com</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Datheon Full Stack Web Development Internship</span>
+      <h1>Amr Hamdy Saad — Completed Project Deliverables</h1>
+      <p>
+        Three production-ready, mobile-responsive web applications built with semantic HTML5, modern CSS Grid &amp; Flexbox, and modular ES6+ JavaScript. Select any deliverable below to launch its live interactive application.
+      </p>
+    </section>
+
+    <section class="cards-grid" aria-label="Completed Internship Tasks">
+      <!-- Task 1 -->
+      <article class="task-card">
+        <div>
+          <div class="card-top">
+            <span class="pill pill-1">TASK 01</span>
+            <span class="status">✓ Completed</span>
+          </div>
+          <h2>Personal Developer Portfolio &amp; Showcase</h2>
+          <p>
+            Responsive portfolio showcasing full-stack MERN projects (Dent AI), ITI/ITIDA experience, technical skills matrix, dark/light theme toggle, mobile hamburger menu, and interactive project detail modals.
+          </p>
+          <div class="tags">
+            <span class="tag">Semantic HTML5</span>
+            <span class="tag">CSS Grid &amp; Flexbox</span>
+            <span class="tag">Dark/Light Theme</span>
+            <span class="tag">Modal Popups</span>
+          </div>
+        </div>
+        <a href="./task-1-portfolio/index.html" class="launch-btn">Launch Task 1 Portfolio →</a>
+      </article>
+
+      <!-- Task 2 -->
+      <article class="task-card">
+        <div>
+          <div class="card-top">
+            <span class="pill pill-2">TASK 02</span>
+            <span class="status">✓ Completed</span>
+          </div>
+          <h2>TaskFlow — Dynamic CRUD Task Manager</h2>
+          <p>
+            Interactive productivity tracker supporting full Create, Read, Update, and Delete operations, HTML5 drag-and-drop reordering, categories, due-date tracking, status filters, and instant localStorage persistence.
+          </p>
+          <div class="tags">
+            <span class="tag">JavaScript ES6+</span>
+            <span class="tag">localStorage API</span>
+            <span class="tag">Drag &amp; Drop</span>
+            <span class="tag">Full CRUD</span>
+          </div>
+        </div>
+        <a href="./task-2-task-manager/index.html" class="launch-btn">Launch Task 2 App →</a>
+      </article>
+
+      <!-- Task 4 -->
+      <article class="task-card">
+        <div>
+          <div class="card-top">
+            <span class="pill pill-4">TASK 04</span>
+            <span class="status">✓ Completed</span>
+          </div>
+          <h2>NovaMart — E-Commerce Store &amp; Cart</h2>
+          <p>
+            Asynchronous storefront powered by FakeStoreAPI with category filtering, real-time search, quick-view modals, a persistent slide-out shopping cart drawer with tax/shipping math, and simulated order checkout.
+          </p>
+          <div class="tags">
+            <span class="tag">FakeStoreAPI</span>
+            <span class="tag">Async / Await</span>
+            <span class="tag">Slide-Out Cart</span>
+            <span class="tag">Checkout Modal</span>
+          </div>
+        </div>
+        <a href="./task-4-ecommerce-store/index.html" class="launch-btn">Launch Task 4 Storefront →</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Amr Hamdy Saad · Cairo, Egypt · Submitted for Datheon Directorate Credential Verification
+    </div>
+  </footer>
+</body>
+</html>
