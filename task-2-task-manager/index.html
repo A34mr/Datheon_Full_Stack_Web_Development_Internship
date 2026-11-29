@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="TaskFlow — Dynamic CRUD Task Manager & Productivity Tracker with localStorage persistence, drag-and-drop reordering, categories, and due dates."
+  />
+  <title>TaskFlow | Dynamic CRUD Productivity Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <span class="brand-badge">TASK 02</span>
+        <h1 class="brand-title">TaskFlow</h1>
+        <span class="brand-tagline">CRUD Productivity Engine</span>
+      </div>
+
+      <div class="header-actions">
+        <a href="../task-1-portfolio/index.html" class="nav-pill">Portfolio</a>
+        <a href="../index.html" class="nav-pill">Internship Hub ↗</a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <span class="theme-icon-dark" aria-hidden="true">☀️</span>
+          <span class="theme-icon-light" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-workspace">
+    <!-- Live Productivity Telemetry Cards -->
+    <section class="stats-section" aria-label="Task Completion Statistics">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Total Tasks</span>
+          <strong class="stat-number" id="stat-total">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Active Pending</span>
+          <strong class="stat-number accent-amber" id="stat-active">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Completed</span>
+          <strong class="stat-number accent-emerald" id="stat-completed">0</strong>
+        </article>
+        <article class="stat-card progress-card">
+          <div class="progress-top">
+            <span class="stat-label">Completion Rate</span>
+            <strong class="progress-pct" id="stat-percent">0%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Task Creation Panel (Create) -->
+    <section class="composer-card" aria-labelledby="composer-heading">
+      <div class="composer-header">
+        <h2 id="composer-heading">Add New Task</h2>
+        <span class="storage-indicator">⚡ Auto-saved to localStorage</span>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <div class="form-row-main">
+          <input
+            type="text"
+            id="task-title"
+            placeholder="What needs to get done? (e.g. Deploy MERN API endpoints)"
+            aria-label="Task title"
+            maxlength="140"
+            required
+          />
+          <button type="submit" class="btn-add">+ Add Task</button>
+        </div>
+
+        <div class="form-row-meta">
+          <div class="field-group">
+            <label for="task-category">Category</label>
+            <select id="task-category">
+              <option value="Work">💼 Work</option>
+              <option value="Study">📚 Study</option>
+              <option value="Personal">🏠 Personal</option>
+              <option value="Coding">💻 Coding</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority">
+              <option value="Medium" selected>Medium Priority</option>
+              <option value="High">High Priority</option>
+              <option value="Low">Low Priority</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="task-due">Due Date</label>
+            <input type="date" id="task-due" />
+          </div>
+
+          <div class="field-group field-notes">
+            <label for="task-notes">Optional Note</label>
+            <input type="text" id="task-notes" placeholder="Short context or checklist hint..." maxlength="180" />
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filter, Search & Sort Controls -->
+    <section class="controls-bar" aria-label="Task Filtering and Search">
+      <div class="status-tabs" role="tablist" aria-label="Filter by completion status">
+        <button type="button" class="status-tab active" data-status="all">All</button>
+        <button type="button" class="status-tab" data-status="active">Active</button>
+        <button type="button" class="status-tab" data-status="completed">Completed</button>
+      </div>
+
+      <div class="search-and-filters">
+        <input
+          type="search"
+          id="search-input"
+          class="search-box"
+          placeholder="Search tasks by title or notes..."
+          aria-label="Search tasks"
+        />
+
+        <select id="filter-category" class="control-select" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="Work">Work</option>
+          <option value="Study">Study</option>
+          <option value="Personal">Personal</option>
+          <option value="Coding">Coding</option>
+        </select>
+
+        <select id="sort-by" class="control-select" aria-label="Sort tasks">
+          <option value="manual">↕ Drag Order (Manual)</option>
+          <option value="due">📅 Due Date (Soonest)</option>
+          <option value="priority">🔥 Priority (High → Low)</option>
+          <option value="newest">🕒 Recently Created</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Task List Container (Read + Drag & Drop Reorder) -->
+    <section class="tasks-section" aria-label="Tasks List">
+      <div class="list-toolbar">
+        <p class="drag-hint" id="drag-hint">💡 Drag any task handle (⋮⋮) to reorder manually.</p>
+        <div class="bulk-actions">
+          <button type="button" class="text-action" id="clear-completed-btn">Clear Completed</button>
+          <button type="button" class="text-action" id="reset-demo-btn">Reset Demo Tasks</button>
+        </div>
+      </div>
+
+      <ul class="task-list" id="task-list"></ul>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">✨</div>
+        <h3>No matching tasks found</h3>
+        <p>Add a new task above or adjust your active status/category filters.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Task Modal (Update) -->
+  <div class="modal-overlay" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="edit-modal-title">Edit Task Details</h2>
+        <button type="button" class="modal-close-btn" id="close-edit-modal" aria-label="Close edit modal">✕</button>
+      </div>
+
+      <form id="edit-task-form" class="edit-form">
+        <input type="hidden" id="edit-task-id" />
+
+        <div class="field-group">
+          <label for="edit-title">Task Title</label>
+          <input type="text" id="edit-title" maxlength="140" required />
+        </div>
+
+        <div class="edit-grid">
+          <div class="field-group">
+            <label for="edit-category">Category</label>
+            <select id="edit-category">
+              <option value="Work">Work</option>
+              <option value="Study">Study</option>
+              <option value="Personal">Personal</option>
+              <option value="Coding">Coding</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="edit-priority">Priority</label>
+            <select id="edit-priority">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="edit-due">Due Date</label>
+            <input type="date" id="edit-due" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="edit-notes">Notes</label>
+          <textarea id="edit-notes" rows="3" maxlength="180"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancel-edit-btn">Cancel</button>
+          <button type="submit" class="btn-add">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <div class="container">
+      Built by <strong>Amr Hamdy Saad</strong> · Datheon Full Stack Web Development Internship (Task 2)
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
