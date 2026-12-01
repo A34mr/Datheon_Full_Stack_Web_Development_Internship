@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="SkyPulse — Real-Time Weather Forecast & Climate Telemetry App with global city search, dynamic condition themes, atmospheric telemetry, and 5-day forecast."
+  />
+  <title>SkyPulse | Real-Time Weather &amp; Climate Telemetry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body data-weather-theme="sunny">
+  <!-- Ambient Animated Sky Glow -->
+  <div class="sky-backdrop" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="telemetry-header">
+    <div class="container header-flex">
+      <div class="brand-wrap">
+        <span class="task-pill">TASK 03</span>
+        <h1 class="brand-name">Sky<span>Pulse</span></h1>
+        <span class="brand-sub">Live Climate Telemetry</span>
+      </div>
+
+      <div class="header-controls">
+        <!-- °C / °F Unit Switcher -->
+        <div class="unit-toggle" role="group" aria-label="Temperature Unit">
+          <button type="button" class="unit-btn active" data-unit="C">°C</button>
+          <button type="button" class="unit-btn" data-unit="F">°F</button>
+        </div>
+
+        <button type="button" class="nav-chip" id="open-api-modal-btn" title="Configure optional OpenWeatherMap API key">
+          API Source
+        </button>
+        <a href="../task-1-portfolio/index.html" class="nav-chip">Portfolio</a>
+        <a href="../index.html" class="nav-chip">Hub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container telemetry-main">
+    <!-- Global City Search Bar -->
+    <section class="search-panel" aria-label="City Weather Search">
+      <form id="weather-search-form" class="search-form" novalidate>
+        <div class="search-input-group">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="city-input"
+            placeholder="Search any global city (e.g. Cairo, London, Tokyo, New York)..."
+            aria-label="Enter city name"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="search-buttons">
+          <button type="submit" class="btn-search" id="search-submit-btn">Search Weather</button>
+          <button type="button" class="btn-geo" id="geo-locate-btn" title="Detect my current location">
+            📍 My Location
+          </button>
+        </div>
+      </form>
+
+      <!-- Quick City Presets -->
+      <div class="quick-cities" aria-label="Quick select cities">
+        <span class="quick-label">Quick Cities:</span>
+        <button type="button" class="city-chip" data-city="Cairo">Cairo</button>
+        <button type="button" class="city-chip" data-city="Alexandria">Alexandria</button>
+        <button type="button" class="city-chip" data-city="London">London</button>
+        <button type="button" class="city-chip" data-city="Tokyo">Tokyo</button>
+        <button type="button" class="city-chip" data-city="New York">New York</button>
+        <button type="button" class="city-chip" data-city="Dubai">Dubai</button>
+      </div>
+    </section>
+
+    <!-- Network Loading Spinner State -->
+    <section class="loading-panel" id="loading-spinner" role="status" aria-live="polite" hidden>
+      <div class="spinner-ring" aria-hidden="true"></div>
+      <p id="loading-message">Fetching real-time satellite &amp; station telemetry...</p>
+    </section>
+
+    <!-- Graceful Error Banner (Unknown City / Network Failure) -->
+    <section class="error-banner" id="error-banner" role="alert" hidden>
+      <div class="error-icon" aria-hidden="true">⚠️</div>
+      <div class="error-content">
+        <h2 id="error-title">City Not Found</h2>
+        <p id="error-description">We couldn't find weather telemetry for that city. Check the spelling and try again.</p>
+      </div>
+      <button type="button" class="error-dismiss" id="dismiss-error-btn" aria-label="Dismiss error">✕</button>
+    </section>
+
+    <!-- Active Weather Telemetry Dashboard -->
+    <div id="weather-dashboard" class="weather-dashboard">
+      <!-- Current Weather Hero Card -->
+      <section class="current-weather-card" aria-label="Current Weather Conditions">
+        <div class="current-left">
+          <div class="location-badge-row">
+            <span class="live-dot"></span>
+            <span class="theme-indicator" id="condition-theme-badge">Daylight · Clear Sky</span>
+            <span class="provider-label" id="active-provider-badge">Open-Meteo Live REST</span>
+          </div>
+
+          <h2 class="city-heading" id="display-city">Cairo, Egypt</h2>
+          <p class="local-time" id="display-localtime">Local Time: --</p>
+
+          <div class="temp-hero-row">
+            <div class="weather-hero-icon" id="current-weather-icon" aria-hidden="true"></div>
+            <div>
+              <div class="current-temp" id="display-temp">--°C</div>
+              <p class="condition-text" id="display-condition">Loading...</p>
+              <p class="feels-like-text" id="display-feels-like">Feels like --°C</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry Metrics Flexbox/Grid -->
+        <div class="telemetry-metrics-grid" aria-label="Atmospheric Telemetry Metrics">
+          <article class="telemetry-tile">
+            <span class="tile-icon" aria-hidden="true">💧</span>
+            <div>
+              <span class="tile-label">Humidity</span>
+              <strong class="tile-value" id="metric-humidity">--%</strong>
+            </div>
+          </article>
+
+          <article class="telemetry-tile">
+            <span class="tile-icon" aria-hidden="true">💨</span>
+            <div>
+              <span class="tile-label">Wind Speed</span>
+              <strong class="tile-value" id="metric-wind">-- km/h</strong>
+            </div>
+          </article>
+
+          <article class="telemetry-tile">
+            <span class="tile-icon" aria-hidden="true">🧭</span>
+            <div>
+              <span class="tile-label">Atmospheric Pressure</span>
+              <strong class="tile-value" id="metric-pressure">---- hPa</strong>
+            </div>
+          </article>
+
+          <article class="telemetry-tile">
+            <span class="tile-icon" aria-hidden="true">🌐</span>
+            <div>
+              <span class="tile-label">Coordinates</span>
+              <strong class="tile-value tile-mono" id="metric-coords">--°N, --°E</strong>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5-Day Temperature Forecast Section -->
+      <section class="forecast-section" aria-labelledby="forecast-heading">
+        <div class="forecast-header">
+          <h3 id="forecast-heading">5-Day Temperature &amp; Precipitation Forecast</h3>
+          <span class="forecast-note">Rendered dynamically via ES6 <code>Array.map()</code></span>
+        </div>
+
+        <div class="forecast-flex" id="forecast-container"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Optional OpenWeatherMap API Key Modal -->
+  <div class="modal-backdrop" id="api-modal" role="dialog" aria-modal="true" aria-labelledby="api-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 id="api-modal-title">Weather Telemetry Data Source</h2>
+        <button type="button" class="close-modal-btn" id="close-api-modal" aria-label="Close modal">✕</button>
+      </div>
+      <p class="modal-desc">
+        SkyPulse works out-of-the-box using the free <strong>Open-Meteo Meteorological REST API</strong> (no key required).
+        Optionally, paste an <strong>OpenWeatherMap API Key</strong> below to query <code>api.openweathermap.org</code> directly.
+      </p>
+      <form id="api-key-form">
+        <label for="owm-key-input">OpenWeatherMap API Key (Optional)</label>
+        <input
+          type="text"
+          id="owm-key-input"
+          placeholder="Leave blank to use Open-Meteo Live API..."
+          autocomplete="off"
+        />
+        <div class="modal-actions">
+          <button type="button" class="btn-clear-key" id="use-default-api-btn">Use Open-Meteo (Default)</button>
+          <button type="submit" class="btn-search">Save Provider</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="telemetry-footer">
+    <div class="container">
+      Built by <strong>Amr Hamdy Saad</strong> · Datheon Full Stack Web Development Internship (Task 3)
+    </div>
+  </footer>
+
+  <script src="./js/weather.js"></script>
+</body>
+</html>

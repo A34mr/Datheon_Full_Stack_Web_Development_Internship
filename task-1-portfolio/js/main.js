@@ -46,6 +46,23 @@ const PROJECTS_DATA = [
     liveUrl: "../task-2-task-manager/index.html"
   },
   {
+    id: "skypulse-weather",
+    title: "SkyPulse — Real-Time Weather & Climate Telemetry",
+    year: "2026",
+    category: "frontend",
+    badge: "Async REST Telemetry",
+    summary:
+      "Global city weather dashboard retrieving live temperature, humidity, wind, pressure, and a 5-day forecast with dynamic sky gradients and error recovery.",
+    highlights: [
+      "Integrated Open-Meteo and OpenWeatherMap REST APIs asynchronously using async/await with AbortController timeouts and try-catch error handling.",
+      "Engineered dynamic CSS background gradients that adapt automatically to live daylight, nighttime, sunny, overcast, rainy, or snowy conditions.",
+      "Rendered 5-day temperature and precipitation forecast cards via ES6 Array.map() alongside instant Celsius/Fahrenheit unit switching."
+    ],
+    tech: ["Fetch API", "Async / Await", "Open-Meteo & OWM", "CSS Flexbox", "SVG Icons"],
+    repoUrl: "https://github.com/A34mr/Datheon_Full_Stack_Web_Development_Internship",
+    liveUrl: "../task-3-weather-telemetry/index.html"
+  },
+  {
     id: "novamart-store",
     title: "NovaMart — E-Commerce Catalog & Cart Drawer",
     year: "2026",
